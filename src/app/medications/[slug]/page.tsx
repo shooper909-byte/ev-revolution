@@ -18,6 +18,8 @@ import {
   packages,
 } from "@/lib/catalog";
 import { handoffNote, telehealthUrl } from "@/lib/telehealth";
+import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { COMING_SOON } from "@/lib/catalog";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -140,13 +142,27 @@ export default async function MedicationPage({ params }: Props) {
           <p className="mt-4 text-sm text-ivory-200">
             A licensed clinician reviews your health history and decides whether it is appropriate. {brand ? "Choose “Brand-name options” when the questionnaire asks which medication you prefer." : ""}
           </p>
-          <a
-            href={telehealthUrl(from, start)}
-            className="button-sheen brand-eyebrow mt-6 inline-block rounded-full bg-champagne px-8 py-4 text-center text-[0.625rem] text-onyx hover:bg-champagne-200"
-          >
-            Start your assessment <span aria-hidden="true">&rarr;</span>
-          </a>
-          <p className="mt-4 text-xs leading-relaxed text-ivory-200/70">{handoffNote}</p>
+          {COMING_SOON.has(m.slug) ? (
+            <>
+              <p className="brand-eyebrow mt-6 inline-block rounded-full border border-champagne/60 px-6 py-3 text-[0.625rem] text-champagne">Coming soon</p>
+              <p className="mt-4 text-sm text-ivory-200">
+                We’re moving our hormone care to a new pharmacy partner. Leave your email and we’ll let you know as soon as {m.name} is available again.
+              </p>
+              <div className="mt-5">
+                <NewsletterSignup compact source="waitlist" hint={`We’ll email you when ${m.name} is available. Unsubscribe anytime.`} />
+              </div>
+            </>
+          ) : (
+            <>
+              <a
+                href={telehealthUrl(from, start)}
+                className="button-sheen brand-eyebrow mt-6 inline-block rounded-full bg-champagne px-8 py-4 text-center text-[0.625rem] text-onyx hover:bg-champagne-200"
+              >
+                Start your assessment <span aria-hidden="true">&rarr;</span>
+              </a>
+              <p className="mt-4 text-xs leading-relaxed text-ivory-200/70">{handoffNote}</p>
+            </>
+          )}
         </aside>
 
         {m.compounded ? (

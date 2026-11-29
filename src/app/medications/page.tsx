@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container, Eyebrow } from "@/components/Container";
 import {
+  COMING_SOON,
+  getCategory,
   BRAND_NOTICE,
   COMPOUNDED_NOTICE,
   PRICE_ON_TELEHEALTH,
@@ -41,6 +43,7 @@ function MedicationCard({ m }: { m: Medication }) {
       <h3 className="font-display text-2xl">{m.name}</h3>
       <p className="brand-eyebrow mt-2 text-ivory-200/60">{m.forms.join(" · ")}</p>
       <p className="mt-3 text-sm leading-relaxed text-ivory-200">{m.summary}</p>
+      {COMING_SOON.has(m.slug) && <p className="brand-eyebrow mt-4 text-champagne">Coming soon</p>}
       <p className="mt-4 text-sm text-champagne">{price ? price.line : PRICE_ON_TELEHEALTH}</p>
       {img.illustration && <p className="mt-2 text-xs text-ivory-200/50">Image is an illustration, not the actual product.</p>}
       <span aria-hidden="true" className="mt-auto pt-4 text-champagne">→</span>
@@ -79,6 +82,9 @@ export default function MedicationsPage() {
             {c.name}
           </a>
         ))}
+        <a href="#rest-wellbeing" className="text-champagne hover:text-ivory">
+          Rest &amp; sleep
+        </a>
         <Link href="/plans" className="text-champagne hover:text-ivory">
           Packages →
         </Link>
@@ -121,6 +127,23 @@ export default function MedicationsPage() {
           </section>
         );
       })}
+
+      {(() => {
+        const rest = medications.filter((m) => m.category === "rest-wellbeing");
+        const restCat = getCategory("rest-wellbeing");
+        if (rest.length === 0) return null;
+        return (
+          <section id="rest-wellbeing" className="mt-16 scroll-mt-24">
+            <h2 className="font-display text-4xl">Rest &amp; sleep</h2>
+            {restCat?.intro && <p className="mt-3 max-w-3xl text-ivory-200">{restCat.intro}</p>}
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {rest.map((m) => (
+                <MedicationCard key={m.slug} m={m} />
+              ))}
+            </div>
+          </section>
+        );
+      })()}
 
       <aside className="hairline mt-16 rounded-lg border bg-plum-900/40 p-8">
         <h2 className="font-display text-2xl">Not sure which is right for you?</h2>
