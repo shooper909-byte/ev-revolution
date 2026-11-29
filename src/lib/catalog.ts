@@ -69,6 +69,21 @@ export const GLP1_PLANS = data.GLP1_PLANS;
 export const GLP1_EXTRAS = data.GLP1_EXTRAS;
 export const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0 })}`;
 
+/**
+ * Hormone products are moving to Remedora. Until they are in its catalog, their
+ * pages show "Coming soon" with an email sign-up instead of a Start button.
+ * Remove a slug from this list once its Remedora checkout is live.
+ */
+export const COMING_SOON = new Set([
+  "estradiol-progesterone-cream",
+  "estradiol",
+  "progesterone-ir",
+  "progesterone-cream",
+  "estradiol-vaginal-cream",
+  "estriol-vaginal-cream",
+  "dhea",
+]);
+
 export const categories: Category[] = data.categories;
 
 /**
