@@ -331,10 +331,8 @@ export const medicationPrices: Record<string, { line: string; detail?: string }>
     brandEntries.map((b) => [
       b.slug,
       {
-        line: `From ${money(b.brand.plans[0].every28Days)} every 28 days`,
-        detail: `${b.brand.plans
-          .map((p) => `${p.phase}: ${money(p.every28Days)} every 28 days for 3 payments, or ${money(p.upfront3mo)} upfront for 3 months`)
-          .join(". ")}. Includes your first clinician visit.`,
+        line: "Not currently offered",
+        detail: `We don’t prescribe ${b.name} right now. Our clinicians offer compounded semaglutide (${money(PRICES.semaglutide)}/month) and tirzepatide (${money(PRICES.tirzepatide)}/month) instead.`,
       },
     ]),
   ),
