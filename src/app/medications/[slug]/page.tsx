@@ -91,10 +91,12 @@ export default async function MedicationPage({ params }: Props) {
           <p className="brand-eyebrow text-ivory-200/60">Price</p>
           <p className="mt-2 font-display text-2xl text-champagne">{price ? price.line : PRICE_ON_TELEHEALTH}</p>
           {price?.detail && <p className="mt-2 text-sm leading-relaxed text-ivory-200">{price.detail}</p>}
-          <p className="mt-3 text-xs text-ivory-200/60">
-            {billingNote(m.category)}{" "}
-            <Link href="/subscription-cancellation" className="underline hover:text-champagne">Cancellation &amp; refunds</Link>
-          </p>
+          {!brand && (
+            <p className="mt-3 text-xs text-ivory-200/60">
+              {billingNote(m.category)}{" "}
+              <Link href="/subscription-cancellation" className="underline hover:text-champagne">Cancellation &amp; refunds</Link>
+            </p>
+          )}
         </div>
 
         <section className="mt-12">
@@ -109,7 +111,7 @@ export default async function MedicationPage({ params }: Props) {
           <p className="mt-4 text-sm text-ivory-200/80">
             <span className="text-ivory">Forms:</span> {m.forms.join(", ")}
           </p>
-          {m.programs.length > 0 && (
+          {!brand && m.programs.length > 0 && (
             <ul className="mt-3 list-disc space-y-1 pl-6 text-sm text-ivory-200">
               {m.programs.map((p) => <li key={p}>{p}</li>)}
             </ul>
@@ -138,11 +140,22 @@ export default async function MedicationPage({ params }: Props) {
         )}
 
         <aside className="hairline mt-14 rounded-lg border bg-plum-900/40 p-8">
-          <h2 className="font-display text-2xl">Is {m.name} right for you?</h2>
+          <h2 className="font-display text-2xl">{brand ? "Looking for a GLP-1?" : `Is ${m.name} right for you?`}</h2>
           <p className="mt-4 text-sm text-ivory-200">
-            A licensed clinician reviews your health history and decides whether it is appropriate. {brand ? "Choose “Brand-name options” when the questionnaire asks which medication you prefer." : ""}
+            {brand
+              ? `We share this page for information only: we don’t prescribe ${m.name} right now. Our licensed clinicians offer compounded semaglutide and tirzepatide, at one price at every dose.`
+              : "A licensed clinician reviews your health history and decides whether it is appropriate."}
           </p>
-          {COMING_SOON.has(m.slug) ? (
+          {brand ? (
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/medications/semaglutide" className="button-sheen brand-eyebrow inline-block rounded-full bg-champagne px-8 py-4 text-center text-[0.625rem] text-onyx hover:bg-champagne-200">
+                Compounded semaglutide <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <Link href="/medications/tirzepatide" className="brand-eyebrow inline-block rounded-full border border-champagne/60 px-8 py-4 text-center text-[0.625rem] text-champagne hover:bg-plum-900/40">
+                Compounded tirzepatide <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+          ) : COMING_SOON.has(m.slug) ? (
             <>
               <p className="brand-eyebrow mt-6 inline-block rounded-full border border-champagne/60 px-6 py-3 text-[0.625rem] text-champagne">Coming soon</p>
               <p className="mt-4 text-sm text-ivory-200">
