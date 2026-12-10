@@ -6,6 +6,7 @@ import { SupportBubble } from "@/components/SupportBubble";
 import { EmailCapturePopup } from "@/components/EmailCapturePopup";
 import { CookieConsent } from "@/components/CookieConsent";
 import { GoogleTagBody, GoogleTagHead } from "@/components/GoogleTagManager";
+import { handoffAttributionScript } from "@/lib/telehealth";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -45,6 +46,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: handoffAttributionScript }} />
         <GoogleTagHead />
       </head>
       <body className="font-sans">

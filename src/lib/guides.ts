@@ -8,11 +8,16 @@
  * compounded-medication notice wherever compounded products are mentioned.
  */
 
+import { getPackage, money } from "@/lib/catalog";
+
+const hrtPrice = money(getPackage("menopause-essentials")!.price);
+
 export type GuideSection = { heading: string; paragraphs: string[]; bullets?: string[] };
 
 export type Guide = {
   slug: string;
   title: string;
+  metaTitle?: string;
   /** ≤ 155 characters, used as the meta description. */
   description: string;
   /** Primary search phrase this guide answers (from Google Ads Keyword Planner, Nov 2026). */
@@ -90,8 +95,9 @@ export const guides: Guide[] = [
   {
     slug: "online-hrt-cost",
     title: "What does online hormone therapy cost?",
+    metaTitle: `Online HRT Cost: Plans From ${hrtPrice}/Month`,
     description:
-      "How online menopause hormone therapy is usually priced: consults, memberships, medication and labs, plus the questions to ask before you choose.",
+      `Compare online HRT costs and what they include. Eve’s Sisters plans to offer menopause care from ${hrtPrice}/month when enrollment opens.`,
     keyword: "hormone replacement therapy online",
     readingTime: "6 min",
     date: "2026-11-11",

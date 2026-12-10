@@ -90,6 +90,17 @@ function eves_sisters_care_handoff_20261109() {
         'utm_campaign' => 'handoff',
         'utm_content' => str_replace('/', '-', trim($source, '/')),
     );
+    $attribution = array();
+    foreach (array('utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+        'utm_id', 'utm_source_platform', 'utm_creative_format', 'utm_marketing_tactic',
+        'gclid', 'gbraid', 'wbraid') as $key) {
+        if (isset($_GET[$key]) && is_string($_GET[$key]) && $_GET[$key] !== '') {
+            $attribution[$key] = wp_unslash($_GET[$key]);
+        }
+    }
+    if ($attribution) {
+        $query = $attribution;
+    }
     nocache_headers();
     wp_redirect('https://evevolutionwellness.com' . $target . '?' . http_build_query($query), 307);
     exit;

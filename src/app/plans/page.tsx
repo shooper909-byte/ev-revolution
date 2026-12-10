@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Container, Eyebrow } from "@/components/Container";
-import { COMPOUNDED_NOTICE, PACKAGE_VISIT_NOTE, packageImage, packagePriceLine, packages } from "@/lib/catalog";
+import { COMPOUNDED_NOTICE, PACKAGE_VISIT_NOTE, getPackage, money, packageImage, packagePriceLine, packages } from "@/lib/catalog";
+
+const hrtPrice = money(getPackage("menopause-essentials")!.price);
 
 export const metadata: Metadata = {
-  title: "Packages",
+  title: `HRT & Menopause Plans From ${hrtPrice}/Month`,
   description:
-    "Every Eve’s Sisters care package and exactly what it includes: GLP-1 weight management, menopause hormone care, the Mrs. Collection, intimacy and renewal plans, with prices.",
+    `Compare Eve’s Sisters care packages and see what’s included. Menopause hormone care is coming soon, with planned pricing from ${hrtPrice}/month.`,
   alternates: { canonical: "/plans" },
 };
 

@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = getGuide((await params).slug);
   if (!g) return {};
   return {
-    title: g.title,
+    title: g.metaTitle ?? g.title,
     description: g.description,
     alternates: { canonical: `/guides/${g.slug}` },
-    openGraph: { title: g.title, description: g.description, type: "article" },
+    openGraph: { title: g.metaTitle ?? g.title, description: g.description, type: "article" },
   };
 }
 
