@@ -7,16 +7,20 @@ import { PillarCard } from "@/components/PillarCard";
 import { PillarIcon } from "@/components/PillarIcon";
 import { TelehealthHandoff } from "@/components/TelehealthHandoff";
 import { careLabel, publicPillars } from "@/lib/pillars";
-import { PRICES, money } from "@/lib/catalog";
+import { getPackage, PRICES, money } from "@/lib/catalog";
 import { handoffNote, telehealthUrl } from "@/lib/telehealth";
+
+const hrtPrice = money(getPackage("menopause-essentials")!.price);
+const homeTitle = `HRT from ${hrtPrice}/month | Eve’s Sisters`;
+const homeDescription = `Explore women’s wellness and planned HRT from ${hrtPrice}/month. Menopause enrollment is coming soon. Get notified when it opens.`;
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://evevolutionhealth.com/" },
-  title: "Eve’s Sisters — Women's Wellness for Every Stage",
-  description: "Evidence-led guidance and personalized wellness pathways for weight management, hormones, skin and sexual wellness.",
+  title: { absolute: homeTitle },
+  description: homeDescription,
   openGraph: {
-    title: "Eve’s Sisters — Women's Wellness for Every Stage",
-    description: "Your body evolves. Your care should too.",
+    title: homeTitle,
+    description: homeDescription,
     url: "https://evevolutionhealth.com/",
     images: ["/opengraph-image.png"],
   },
