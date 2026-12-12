@@ -31,7 +31,12 @@ Fixed since November: semaglutide intro price now matches checkout ($189 every 2
 Note: checkout uses the **live** Stripe account (`pk_live_…`). There is no test mode on the real flow, so a full test purchase needs a staging copy with Stripe test keys.
 
 Still open in the intake platform:
-1. **Visit fees contradict the website.** The intro screen says "Includes your first clinician visit… additional visits are separate." The website says clinician reviews before each refill are included with no separate visit fees. Decide which is true, then make the intro screen and the website say the same thing.
+1. **Visit fees: decision made 2026-12-12, needs Karpa's confirmation.** The intro screen says "Includes your first clinician visit… additional visits are separate." Owner decision (hybrid model):
+   - Included with an approved plan: initial evaluation, scheduled follow-ups, routine renewal evaluations, clinician-directed dose adjustments, and routine treatment questions (subject to provider availability), including side-effect reports.
+   - Billed separately, with the fee disclosed before booking: consultations for a new or unrelated condition, and optional additional video consultations.
+   - Labs stay separate unless a package includes them.
+
+   Ask Karpa to confirm that the platform bills this way, then change the intro screen to: *"Your treatment plan includes ongoing clinical monitoring, routine follow-ups and prescription management. Additional consultations outside your treatment plan may incur a separate fee, disclosed before booking."* The matching website copy waits in the Lovable draft "Visit fee wording (pending Karpa confirmation)"; publish it only after Karpa confirms.
 2. **Lab panel wording.** "Your results are for you; they aren't part of your provider's review." Confirm this is intended; the website is being updated to say the same.
 3. **Add-ons.** MIC-B12 ($109) was never offered at checkout; ondansetron 4mg ($199, 90 tablets) appeared only on the 3-month plan. Confirm which add-ons each plan should offer.
 4. **Checkout says "Pause anytime" and "1-month supply"** on a plan billed every 28 days for 3 payments. Match the cancellation policy (cancel anytime, effective at the end of the program period) and say "28-day supply."
