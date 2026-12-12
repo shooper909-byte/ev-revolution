@@ -25,6 +25,21 @@ Already fixed in the intake platform: tirzepatide intro price ($249 / $710), che
 3. **The intro price screen adds a tap** ("Start my assessment") before the first question. Consider showing the price box above question 1 instead.
 4. **"Billed $159 every 28 days, 3 payments ($477 total). Pause anytime."** Say plainly whether Monthly is a 3-month commitment. "Every 28 days" also means 13 charges a year, not 12.
 
+### Re-check on 2026-12-11 (phone walkthrough, stopped before payment)
+Fixed since November: semaglutide intro price now matches checkout ($189 every 28 days for 3 payments, or $539 for 3 months; tirzepatide $299 / $849), and checkout opens on Monthly.
+
+Note: checkout uses the **live** Stripe account (`pk_live_…`). There is no test mode on the real flow, so a full test purchase needs a staging copy with Stripe test keys.
+
+Still open in the intake platform:
+1. **Visit fees contradict the website.** The intro screen says "Includes your first clinician visit… additional visits are separate." The website says clinician reviews before each refill are included with no separate visit fees. Decide which is true, then make the intro screen and the website say the same thing.
+2. **Lab panel wording.** "Your results are for you; they aren't part of your provider's review." Confirm this is intended; the website is being updated to say the same.
+3. **Add-ons.** MIC-B12 ($109) was never offered at checkout; ondansetron 4mg ($199, 90 tablets) appeared only on the 3-month plan. Confirm which add-ons each plan should offer.
+4. **Checkout says "Pause anytime" and "1-month supply"** on a plan billed every 28 days for 3 payments. Match the cancellation policy (cancel anytime, effective at the end of the program period) and say "28-day supply."
+5. **Text/email consent is required to continue.** Continue stays disabled until "I agree to receive SMS and email messages" is ticked, while the calls box says consent isn't required. Have counsel review; consider making marketing texts optional and keeping only treatment messages required.
+6. **"Oral tablet" is offered** under treatment preference, but the website only sells injections for weight loss. Remove it, or tell us so the website can list it.
+7. **The medication chosen on the website doesn't carry over;** the intake asks again. Ask the vendor whether the questionnaire link can accept a preselected medication (for example `?medication=semaglutide`).
+8. **Delete the new test record** "Audit TestDoNotTreat" (info@evevolutionhealth.com, (713) 555-0147, shipping to 901 Bagby St, Houston), an unpaid partial submission from this walkthrough.
+
 ## 3. Content only you can provide
 - **Care team:** the "NAME & PHOTO TO COME" cards were removed. Send real clinician names, credentials and photos (with their permission) to put them back. This is one of the strongest trust signals for telehealth.
 - **Reviews:** the site has a testimonials section that stays hidden until reviews are verified. Add only real customer reviews, with their consent. Fake reviews violate FTC rules.
