@@ -37,6 +37,11 @@ Still open in the intake platform:
    - Labs stay separate unless a package includes them.
 
    Ask Karpa to confirm that the platform bills this way, then change the intro screen to: *"Your treatment plan includes ongoing clinical monitoring, routine follow-ups and prescription management. Additional consultations outside your treatment plan may incur a separate fee, disclosed before booking."* The matching website copy waits in the Lovable draft "Visit fee wording (pending Karpa confirmation)"; publish it only after Karpa confirms.
+   Karpa takes a processing fee, a medication fee and a consultation fee out of each transaction. Before confirming the hybrid model, ask Karpa:
+   - What is the consultation fee per transaction, and is it charged on every 28-day refill? If it is, routine renewal reviews are already paid for inside each plan payment.
+   - Does a follow-up **between** refills (a side-effect report, a dose-adjustment message) start a new consultation fee with no patient payment attached? If it does, every "included" follow-up costs you that fee.
+   - Can the platform sell a separate consultation product for out-of-plan visits, priced above its own consultation fee and shown to the patient before booking?
+   - Is the $30 "not prescribed" fee the same as Karpa's consultation fee, so a declined patient covers it?
 2. **Lab panel wording.** "Your results are for you; they aren't part of your provider's review." Confirm this is intended; the website is being updated to say the same.
 3. **Add-ons.** MIC-B12 ($109) was never offered at checkout; ondansetron 4mg ($199, 90 tablets) appeared only on the 3-month plan. Confirm which add-ons each plan should offer.
 4. **Checkout says "Pause anytime" and "1-month supply"** on a plan billed every 28 days for 3 payments. Match the cancellation policy (cancel anytime, effective at the end of the program period) and say "28-day supply."
