@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -61,6 +62,7 @@ export default function RootLayout({
         <SupportBubble />
         <EmailCapturePopup />
         <CookieConsent />
+        <Analytics />
         <script
           dangerouslySetInnerHTML={{
             __html:
