@@ -60,8 +60,9 @@ recognises the host and:
 
 - serves `/weight`, `/menopause`, `/longevity` and `/eves-secret` from
   `src/app/us/[slug]` (content in `src/lib/campaigns.ts`);
-- sends `/` to the brand site's `/early-access` and `/inclusive` to
-  `/gender-affirming-care` (both UTM-tagged), and every other path to the
+- sends `/` straight to the brand site's homepage (`https://evevolutionhealth.com/`,
+  permanent 308) and `/inclusive` to
+  `/gender-affirming-care` (UTM-tagged), and every other path to the
   same path on evevolutionhealth.com, so brand pages are never duplicated.
 
 Each page has an email-only early-access form with its own capture source
