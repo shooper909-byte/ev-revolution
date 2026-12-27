@@ -31,13 +31,21 @@ function campaignResponse(request: NextRequest, path: string) {
     return NextResponse.rewrite(new URL(`/us/${slug}`, request.url));
   }
 
-  const handoff = path === "/" ? "/early-access" : campaignHandoffs[slug];
+  // The .us homepage goes straight to the brand homepage with one permanent
+  // redirect, so link value passes directly to the education site.
+  if (path === "/") {
+    const home = new URL("/", brandOrigin);
+    home.search = request.nextUrl.search;
+    return NextResponse.redirect(home, 308);
+  }
+
+  const handoff = campaignHandoffs[slug];
   const target = new URL(handoff ?? path, brandOrigin);
   target.search = request.nextUrl.search;
   if (handoff) {
     // Campaign entry points stay attributable after leaving the .us host.
     // An ad's own UTM tags win; these only fill the gaps.
-    const tags = { utm_source: "evevolutionwellness_us", utm_medium: "redirect", ...(path !== "/" && { utm_campaign: slug }) };
+    const tags = { utm_source: "evevolutionwellness_us", utm_medium: "redirect", utm_campaign: slug };
     for (const [key, value] of Object.entries(tags)) {
       if (!target.searchParams.has(key)) target.searchParams.set(key, value);
     }
