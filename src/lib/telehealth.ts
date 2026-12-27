@@ -65,6 +65,57 @@ export function telehealthUrl(from = "/", target?: string): string {
 }
 
 /**
+ * Keep campaign attribution across this site's full-page navigation. Only the
+ * campaign allowlist crosses to the matching wellness links.
+ */
+function installHandoffAttribution() {
+  const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term",
+    "utm_id", "utm_source_platform", "utm_creative_format", "utm_marketing_tactic",
+    "gclid", "gbraid", "wbraid"];
+  const storageKey = "eve_handoff_attribution";
+  const landing = new URLSearchParams(window.location.search);
+  const attribution = new URLSearchParams();
+  for (const key of keys) {
+    const value = landing.get(key);
+    if (value) attribution.set(key, value);
+  }
+  try {
+    if (attribution.toString()) {
+      sessionStorage.setItem(storageKey, attribution.toString());
+    } else {
+      const saved = new URLSearchParams(sessionStorage.getItem(storageKey) || "");
+      for (const key of keys) {
+        const value = saved.get(key);
+        if (value) attribution.set(key, value);
+      }
+    }
+  } catch { /* Current-page attribution works even when storage is blocked. */ }
+  if (!attribution.toString()) return;
+
+  function decorate(event: Event) {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest("a[href]");
+    if (!(link instanceof HTMLAnchorElement)) return;
+    const url = new URL(link.href);
+    if (url.origin !== "https://evevolutionwellness.com" || url.username || url.password
+      || url.searchParams.get("utm_source") !== "evevolutionhealth"
+      || url.searchParams.get("utm_campaign") !== "handoff") return;
+
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
+      url.searchParams.delete(key);
+    }
+    attribution.forEach((value, key) => url.searchParams.set(key, value));
+    link.href = url.href;
+  }
+
+  for (const event of ["click", "auxclick", "contextmenu"]) {
+    document.addEventListener(event, decorate, true);
+  }
+}
+
+export const handoffAttributionScript = `(${installHandoffAttribution.toString()})();`;
+
+/**
  * Care pages that used to live on this site. They now redirect to the
  * matching telehealth page so old links and search results still reach care.
  */
